@@ -99,8 +99,13 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
 }) => {
   const [isSecondaryFilterOpen, setIsSecondaryFilterOpen] = useState(false);
   const [mandatoryOnly, setMandatoryOnly] = useState(false);
+  const [electricOnly, setElectricOnly] = useState(false);
 
   const mandatoryCount = useMemo(() => items.filter((item) => isMandatoryItem(item)).length, [items]);
+  const electricCount = useMemo(
+    () => items.filter((item) => getMarketExemption(item) === 'electric').length,
+    [items]
+  );
 
   // Filtered & Sorted items
   const filteredItems = useMemo(() => {
@@ -164,6 +169,9 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
         // Mandatory (MH) filter
         if (mandatoryOnly && !isMandatoryItem(item)) return false;
 
+        // Electric / E-mobility filter
+        if (electricOnly && getMarketExemption(item) !== 'electric') return false;
+
         // Area filter
         if (selectedArea === 'pv' && !item.pv) return false;
         if (selectedArea === 'v' && !item.v) return false;
@@ -190,6 +198,7 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
     selectedCoverage,
     selectedArea,
     mandatoryOnly,
+    electricOnly,
     sortBy,
   ]);
 
@@ -202,6 +211,7 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
     selectedCoverage !== 'all' || 
     selectedArea !== 'all' ||
     mandatoryOnly ||
+    electricOnly ||
     sortBy !== 'row';
 
   return (
@@ -278,6 +288,24 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
               </span>
             </button>
 
+            {/* Electric / E-mobility quick filter */}
+            <button
+              type="button"
+              aria-pressed={electricOnly}
+              onClick={() => setElectricOnly((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                electricOnly
+                  ? 'border-purple-600 bg-purple-600 text-white shadow-2xs'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-purple-50 hover:border-purple-300'
+              }`}
+              title="Mostrar solo puntos de Autos Eléctricos / E-mobility (aplica desde 01/2027)"
+            >
+              <span>⚡ Eléctricos</span>
+              <span className={`text-[10px] font-bold px-1 rounded ${electricOnly ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800'}`}>
+                {electricCount}
+              </span>
+            </button>
+
             {/* View Mode Switcher */}
             <div className="flex items-center border border-slate-300 rounded-xl overflow-hidden p-0.5 bg-slate-100/70">
               <button
@@ -326,6 +354,7 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                 type="button"
                 onClick={() => {
                   setMandatoryOnly(false);
+                  setElectricOnly(false);
                   onResetFilters();
                 }}
                 className="p-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold cursor-pointer flex items-center gap-1 transition-colors"
