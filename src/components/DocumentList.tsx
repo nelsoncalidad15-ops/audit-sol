@@ -18,13 +18,12 @@ export function downloadUrl(evidence: EvidenceLink) {
 export function DocumentList({ evidences }: { evidences: EvidenceLink[] }) {
   const docs = evidences.filter(ev => safeDocumentUrl(ev.url));
   if (!docs.length) return <p className="text-xs text-slate-400 py-2">Sin documentos vinculados</p>;
-  return <ul className="divide-y divide-slate-100">{docs.map(ev => <li key={ev.id} className="flex flex-wrap items-center gap-2 py-3">
+  return <ul className="w-full min-w-0 divide-y divide-slate-100">{docs.map(ev => <li key={ev.id} className="flex items-center gap-2 py-1.5 min-w-0">
     <FileText size={17} className="text-slate-400 shrink-0" />
-    <div className="flex-1 min-w-0 basis-40">
-      <a href={safeDocumentUrl(ev.url)} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-slate-800 hover:text-blue-700 break-words">{ev.title}</a>
-      <p className="text-[11px] text-slate-500 mt-0.5">{documentKinds[ev.documentKind || (ev.type === 'sop' ? 'procedure' : 'other')]}{ev.revision ? ` · Rev. ${ev.revision}` : ''}</p>
+    <div className="flex-1 min-w-0">
+      <a href={safeDocumentUrl(ev.url)} target="_blank" rel="noopener noreferrer" title={`${ev.title} · ${documentKinds[ev.documentKind || (ev.type === 'sop' ? 'procedure' : 'other')]}${ev.revision ? ` · Rev. ${ev.revision}` : ''}`} className="block truncate text-xs font-medium text-slate-800 hover:text-blue-700">{ev.title}</a>
     </div>
-    <a href={safeDocumentUrl(ev.url)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-700 p-1.5" aria-label={`Abrir ${ev.title}`}><ExternalLink size={13} /> Abrir</a>
-    {downloadUrl(ev) && <a href={downloadUrl(ev)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-slate-500 p-1.5" aria-label={`Descargar ${ev.title}`}><Download size={13} /> Descargar</a>}
+    <a href={safeDocumentUrl(ev.url)} target="_blank" rel="noopener noreferrer" title={`Abrir ${ev.title}`} className="shrink-0 text-blue-700 p-1.5" aria-label={`Abrir ${ev.title}`}><ExternalLink size={13} /></a>
+    {downloadUrl(ev) && <a href={downloadUrl(ev)} target="_blank" rel="noopener noreferrer" title={`Descargar ${ev.title}`} className="shrink-0 text-slate-500 p-1.5" aria-label={`Descargar ${ev.title}`}><Download size={13} /></a>}
   </li>)}</ul>;
 }

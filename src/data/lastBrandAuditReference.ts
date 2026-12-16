@@ -15,6 +15,12 @@ export interface BrandAuditReference {
   result: string;
   note?: string;
   scope?: string;
+  deviation?: string;
+  actionId?: string;
+  actionStatus?: string;
+  dueDate?: string;
+  correctiveAction?: string;
+  responsible?: string;
 }
 
 const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
@@ -69,7 +75,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW After Sales, VW Sales, VWCV After Sales, VWCV Sales"
   },
   "item-11": {
-    "result": "Cumplido"
+    "result": "No se ha cumplido",
+    "note": "- Organigrama OK - DP: NO OK. En algunas DP no se observa la descripción del alcance de la “autoridad”.",
+    "scope": "VW After Sales, VW Sales, VWCV After Sales, VWCV Sales",
+    "deviation": "DP: NO OK. En algunas DP no se observa la descripción del alcance de la “autoridad”.",
+    "actionId": "RTA-248260",
+    "dueDate": "4 nov 2026",
+    "correctiveAction": "Se debe implementar el alcance de autoridad en todas las DP. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "RAD Responsable de Calidad"
   },
   "item-12": {
     "result": "Cumplido",
@@ -99,7 +112,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW After Sales, VW Sales, VWCV After Sales, VWCV Sales"
   },
   "item-18": {
-    "result": "Cumplido"
+    "result": "No se ha cumplido",
+    "note": "Se evidencia control sobre el proceso ok. manual de ética y Politicas ABAC. No obstante el canal de denuncias no funciona correctamente, se debe asegurar el contacto fecha cuente con el referente de integridad y el tratamiento confidencial de la información.",
+    "scope": "VW After Sales, VW Sales, VWCV After Sales, VWCV Sales",
+    "deviation": "El canal de denuncias no funciona correctamente, se debe asegurar el contacto fecha cuente con el referente de integridad y el tratamiento confidencial de información.",
+    "actionId": "RTA-248258",
+    "dueDate": "5 nov 2026",
+    "correctiveAction": "El canal de denuncias no funciona correctamente, se debe asegurar el contacto fecha cuente con el referente de integridad y el tratamiento confidencial de la información. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "RAD Responsable de Calidad"
   },
   "item-19": {
     "result": "Cumplido",
@@ -152,7 +172,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW After Sales, VW Sales, VWCV After Sales, VWCV Sales"
   },
   "item-29": {
-    "result": "Cumplido"
+    "result": "No se ha cumplido",
+    "note": "Se evidencia la gestión de residuos. Procedimiento Interno. GC-P-MED-15 gestión general de residuos. Se verifica empresas LSA Soluciones ambientales (Y8) y LSA (Y8,Y9,Y48). Manifiesto # 273585 02/06/26 (3000lts Y8) LSA // certificado de disposición final # 19397 09/06/2026 (3000lts Y8) Se debe readecuar el procedimiento interno para asegurar que cada manifiesto cuente con su certificado de disposición final correspondiente.",
+    "scope": "VW After Sales, VWCV After Sales",
+    "deviation": "No se puede asegurar que cada uno de los manifiestos cuente con su certificado de disposición final correspondiente.",
+    "actionId": "RTA-248261",
+    "dueDate": "5 nov 2026",
+    "correctiveAction": "Se debe readecuar el procedimiento interno para asegurar que cada manifiesto cuente con su certificado de disposición final correspondiente. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "Gerente de Servicio"
   },
   "item-30": {
     "result": "Cumplido",
@@ -194,7 +221,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW After Sales, VWCV After Sales"
   },
   "item-38": {
-    "result": "Cumplido"
+    "result": "No se ha cumplido",
+    "note": "No se evidencia la gestión del proceso de Recepción dinámica. - No se observa un proceso que asegure su ofrecimiento y su aplicación. - Se observa que ninguno de los 4 elevadores disponibles funciona.",
+    "scope": "VW After Sales, VWCV After Sales",
+    "deviation": "No se evidencia la gestión del proceso de Recepción dinámica. - No se observa un proceso que asegure su ofrecimiento y su aplicación. - Se observa que ninguno de los 4 elevadores disponibles funciona.",
+    "actionId": "RTA-248262",
+    "dueDate": "5 nov 2026",
+    "correctiveAction": "Se deberá asegurar la gestión del proceso de Recepción dinámica. - Implementar un proceso que asegure su ofrecimiento y su aplicación. - reparación y puesta en marcha los 4 elevadores disponibles funciona. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "RAD Responsable de Calidad"
   },
   "item-39": {
     "result": "Cumplido",
@@ -263,9 +297,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW After Sales, VWCV After Sales"
   },
   "item-53": {
-    "result": "Cumplido",
-    "note": "Si bien se observa control de los procesos de almacenamiento y gestión de repueatos Ok. Se debe asegurar que no se vendan productos dañados o en proceso de scrap. No se ha cumplido VW After Sales Se debe asegurar que no se vendan productos dañados o en proceso de scrap. Se evidencia la pieza 2HP845099ENVB dañada y almacenada en la misma locación de las piezas nuevas disponibles para la venta. El socio debe realizar y documentar el análisis de causa raíz (RCA) y definir las acciones correctivas (CA) correspondientes en el portal GAMS después de la auditoría. Definido: RTA-248259 Debido: 5 nov 2026 Descripción: Se debe asegurar que las piezas dañadas o vías de Scrap no estén disponibles para la venta. Creando una ubicación de Scrap en el sistema para dichos efectos. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes. Responsable: Gerente de Repuestos",
-    "scope": "VWCV After Sales"
+    "result": "No se ha cumplido (VW After Sales); cumplido (VWCV After Sales)",
+    "note": "Si bien se observa control de los procesos de almacenamiento y gestión de repueatos Ok. Se debe asegurar que no se vendan productos dañados o en proceso de scrap.",
+    "scope": "VW After Sales",
+    "deviation": "Se debe asegurar que no se vendan productos dañados o en proceso de scrap. Se evidencia la pieza 2HP845099ENVB dañada y almacenada en la misma locación de las piezas nuevas disponibles para la venta.",
+    "actionId": "RTA-248259",
+    "dueDate": "5 nov 2026",
+    "correctiveAction": "Se debe asegurar que las piezas dañadas o vías de Scrap no estén disponibles para la venta. Creando una ubicación de Scrap en el sistema para dichos efectos. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "Gerente de Repuestos"
   },
   "item-54": {
     "result": "Cumplido",
@@ -303,7 +342,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW After Sales, VWCV After Sales"
   },
   "item-61": {
-    "result": "Cumplido"
+    "result": "No se ha cumplido",
+    "note": "Se evidencia repuesto usado/nuevo en el interior de un vehículo en servicio.",
+    "scope": "VW After Sales, VWCV After Sales",
+    "deviation": "Se evidencia repuesto usado/nuevo en el interior de un vehículo en servicio.",
+    "actionId": "RTA-248257",
+    "dueDate": "5 nov 2026",
+    "correctiveAction": "Se debe asegurar el cuidado de los vehículos en servicio, mediante la implementación de un proceso sobre el cuidado de bienes del cliente. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "RAD Responsable de Calidad"
   },
   "item-62": {
     "result": "Cumplido",
@@ -384,7 +430,14 @@ const REFERENCE_BY_ITEM_ID: Record<string, BrandAuditReference> = {
     "scope": "VW Sales, VWCV Sales"
   },
   "item-79": {
-    "result": "Cumplido"
+    "result": "No se ha cumplido",
+    "note": "Se evidencia bollo de papel dentro de la guantera de un vehículo en exposición.",
+    "scope": "VW Sales, VWCV Sales",
+    "deviation": "Se evidencia bollo de papel dentro de la guantera de un vehículo en exposición. El estado óptico de los vehículos en exposición debe ser de acuerdo a los estándares de marca.",
+    "actionId": "RTA-248263",
+    "dueDate": "5 nov 2026",
+    "correctiveAction": "Se debe implementar un proceso que asegure el estado óptico de los vehículos en exposición de acuerdo a los estándares de marca. Análisis de Causa Raíz (RCA): Adicionalmente a la acción de contención establecida en la auditoria, se deberá presentar un análisis de causa raíz detallado que demuestre la identificación de la causa que originó el hallazgo y asegure la implementación de acciones eficaces para prevenir su recurrencia, acompañado de las evidencias objetivas correspondientes.",
+    "responsible": "Gerente de Ventas"
   },
   "item-80": {
     "result": "Cumplido",

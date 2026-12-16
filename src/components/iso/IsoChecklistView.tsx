@@ -1,3 +1,6 @@
+import { BrandAuditHistory } from './BrandAuditContext';
+import { getJujuyAuditReference, JUJUY_AUDIT_DATE } from '../../data/jujuyAuditReference';
+import { getJujuySelfAudit2026Reference, JUJUY_SELFAUDIT_2026_DATE } from '../../data/jujuySelfAudit2026Reference';
 import { RequirementDetails } from './RequirementDetails';
 import React, { useState, useMemo } from 'react';
 import { 
@@ -385,19 +388,19 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
       </div>
 
       {/* MAIN CONTENT: TABLE OR CARDS */}
-      <div className="flex-1 overflow-y-auto bg-slate-50/60 p-4 sm:p-5">
+      <div className="flex-1 min-h-0 overflow-auto bg-slate-50/60 px-3 pb-4 sm:px-4">
         {filteredItems.length > 0 ? (
           viewMode === 'table' ? (
             /* HIGH DENSITY MATRIX VIEW */
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead className="bg-slate-100/80 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase tracking-wider">
+            <div className="bg-white rounded-xl border border-slate-200 shadow-xs">
+              <div>
+                <table className="w-full table-fixed min-w-[850px] text-left border-collapse">
+                  <thead className="sticky top-0 z-20 bg-slate-100 shadow-sm text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                     <tr>
                       <th className="py-3 px-3.5 w-20">Código</th>
                       <th className="py-3 px-3.5 min-w-[320px]">Requisito</th>
                       <th className="py-3 px-3.5 w-32">Estado</th>
-                      <th className="py-3 px-3.5 min-w-[260px]">Documentos y evidencias</th>
+                      <th className="py-3 px-3.5 w-[32%]">Documentos y evidencias</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-xs">
@@ -448,7 +451,7 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                               )}
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5 empty:hidden mb-1.5">
                               {isMandatory && (
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 border border-amber-600 shadow-2xs">
                                   ★ MH · Mandatorio
@@ -461,16 +464,19 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                               )}
                             </div>
 
-                            <div className={`text-xs leading-snug ${isMandatory ? 'font-black text-slate-950 text-[13px]' : 'font-bold text-slate-900'}`}>
-                              {item.requirement}
+                            <div className="text-[13px] leading-relaxed text-slate-900 break-words">
+                              <span className="block text-sm font-semibold mb-1">Tema: {item.code} · {item.question}</span>
+                              <strong>Requerimiento: {item.requirement}</strong>
                             </div>
                             <RequirementDetails item={item} />
 
-                            {brandRef && brandRef.note && (
-                              <div className="mt-1.5 p-1.5 rounded-lg bg-slate-100/80 border border-slate-200 text-[10px] text-slate-700">
-                                <span className="font-bold text-slate-900">Auditoría Salta (Ref):</span> {brandRef.note}
-                              </div>
-                            )}
+                            <BrandAuditHistory
+                              entries={[
+                                { id: 'jujuy-self-2026', label: 'Autoevaluación Jujuy (Ref)', date: JUJUY_SELFAUDIT_2026_DATE, reference: getJujuySelfAudit2026Reference(item) },
+                                { id: 'salta-2026', label: 'Auditoría Salta (Ref)', date: '14/08/2026', reference: brandRef },
+                                { id: 'jujuy-2025', label: 'Auditoría Jujuy (Ref)', date: JUJUY_AUDIT_DATE, reference: getJujuyAuditReference(item) },
+                              ]}
+                            />
 
 
                             {item.finding && (
@@ -542,14 +548,17 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                       <option value="pendiente">Pendiente</option><option value="cumplida">Cumple</option><option value="en_progreso">En proceso</option><option value="no_cumplida">No cumple</option><option value="no_aplica">No aplica</option>
                     </select>
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900">{item.requirement}</h3>
+                  <div className="text-xs text-slate-700">Tema: {item.code} {item.question}</div>
+                  <h3 className="text-sm font-bold text-slate-900">Requerimiento: {item.requirement}</h3>
                   <RequirementDetails item={item} />
                   {item.finding && <p className="text-xs text-rose-700 whitespace-pre-wrap">Hallazgo: {item.finding}</p>}
-                  {brandRef && brandRef.note && (
-                    <div className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-[11px] text-slate-700">
-                      <span className="font-bold text-slate-900">Auditoría Salta:</span> {brandRef.note}
-                    </div>
-                  )}
+                  <BrandAuditHistory
+                    entries={[
+                      { id: 'jujuy-self-2026', label: 'Autoevaluación Jujuy (Ref)', date: JUJUY_SELFAUDIT_2026_DATE, reference: getJujuySelfAudit2026Reference(item) },
+                      { id: 'salta-2026', label: 'Auditoría Salta (Ref)', date: '14/08/2026', reference: brandRef },
+                      { id: 'jujuy-2025', label: 'Auditoría Jujuy (Ref)', date: JUJUY_AUDIT_DATE, reference: getJujuyAuditReference(item) },
+                    ]}
+                  />
                   <QuickItemActions item={item} readOnly={readOnly} onUpload={onUpload} onSaveComment={onSaveComment} onRemoveEvidence={onRemoveEvidence} onPreviewEvidence={onPreviewEvidence} onManage={onOpenEvidenceModal} />
                 </article>
                 );

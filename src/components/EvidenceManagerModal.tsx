@@ -319,7 +319,8 @@ export const EvidenceManagerModal: React.FC<EvidenceManagerModalProps> = ({
         </div>
 
         {/* Modal Body */}
-        <fieldset disabled={isSaving} className="p-5 sm:p-6 overflow-y-auto flex-1 space-y-5 min-w-0">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+          <fieldset disabled={isSaving} className="p-5 sm:p-6 space-y-5 min-w-0 border-0">
           {errorMsg && (
             <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -751,7 +752,8 @@ export const EvidenceManagerModal: React.FC<EvidenceManagerModalProps> = ({
               />
             </div>
           </div>
-        </fieldset>
+          </fieldset>
+        </div>
 
         {/* Modal Footer */}
         <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
