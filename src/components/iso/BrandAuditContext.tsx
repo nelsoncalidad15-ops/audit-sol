@@ -43,10 +43,24 @@ export const BrandAuditContext: React.FC<BrandAuditContextProps> = ({
       {ref.deviation && (
         <>
           <p className="text-rose-800">
-            <strong>{ref.actionStatus ? 'Desvío histórico:' : 'Desvío:'}</strong> {ref.deviation}
+            <strong>
+              {ref.actionStatus === 'Abierto'
+                ? 'Desvío abierto:'
+                : ref.actionStatus
+                ? 'Desvío histórico:'
+                : 'Desvío:'}
+            </strong>{' '}
+            {ref.deviation}
           </p>
           {ref.actionStatus && (
-            <p className="font-semibold text-emerald-700">Acción correctiva: {ref.actionStatus}</p>
+            <p
+              className={`font-semibold ${
+                ref.actionStatus === 'Abierto' ? 'text-amber-700' : 'text-emerald-700'
+              }`}
+            >
+              Acción correctiva: {ref.actionStatus}
+              {ref.actionStatus === 'Abierto' && ref.dueDate ? ` · Vence ${ref.dueDate}` : ''}
+            </p>
           )}
           <details>
             <summary className="cursor-pointer font-semibold text-rose-800">
@@ -80,6 +94,9 @@ export function BrandAuditHistory({ entries }: { entries: BrandAuditHistoryEntry
   if (!visible.length) return null;
 
   const deviationsCount = visible.filter((entry) => Boolean(entry.reference.deviation)).length;
+  const openDeviationsCount = visible.filter(
+    (entry) => Boolean(entry.reference.deviation) && entry.reference.actionStatus === 'Abierto'
+  ).length;
 
   return (
     <details className="mt-2 text-xs group/history">
@@ -88,6 +105,11 @@ export function BrandAuditHistory({ entries }: { entries: BrandAuditHistoryEntry
         <span>
           Historial de auditorías ({visible.length})
         </span>
+        {openDeviationsCount > 0 && (
+          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">
+            Desvío abierto
+          </span>
+        )}
         {deviationsCount > 0 && (
           <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
             {deviationsCount} {deviationsCount === 1 ? 'desvío' : 'desvíos'}

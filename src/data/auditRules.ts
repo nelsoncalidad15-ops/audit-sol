@@ -37,8 +37,8 @@ const MARKET_EXEMPT_ITEMS: Record<string, MarketExemptionReason> = {
 
 export const MARKET_EXEMPTION_LABELS: Record<MarketExemptionReason, { short: string; long: string }> = {
   electric: {
-    short: '⚡ Autos Eléctricos (Otra auditoría)',
-    long: 'Requisito específico para movilidad eléctrica (otra auditoría). Podés calificarlo como válido o según corresponda.',
+    short: '⚡ Autos Eléctricos (Aplica desde 01/2027)',
+    long: 'Requisito específico para movilidad eléctrica: según auditoría oficial VW (15/12/2026), su aplicación rige a partir del 01/2027.',
   },
   market: {
     short: '🌐 Exento mercado (Otra auditoría)',
