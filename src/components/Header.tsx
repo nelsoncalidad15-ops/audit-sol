@@ -1,20 +1,19 @@
-import React from 'react';
-import { 
-  ShieldCheck, 
-  ArrowLeftRight, 
-  LockKeyhole, 
-  LockKeyholeOpen, 
-  Cloud, 
-  CheckCircle2, 
-  FileText, 
-  Download, 
-  LayoutDashboard, 
-  CheckSquare, 
-  ClipboardCheck, 
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  ShieldCheck,
+  ArrowLeftRight,
+  LockKeyhole,
+  LockKeyholeOpen,
+  Cloud,
+  FileText,
+  CheckSquare,
+  ClipboardCheck,
   ListTodo,
   FileSpreadsheet,
   FileCode,
-  RefreshCw
+  RefreshCw,
+  MoreHorizontal,
+  ChevronDown,
 } from 'lucide-react';
 
 export type IsoActiveTab = 'checklist' | 'audit' | 'tasks';
@@ -53,44 +52,61 @@ export const Header: React.FC<HeaderProps> = ({
   onExportCSV,
 }) => {
   const isIso = activeAuditKey === 'iso9001';
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [menuOpen]);
 
   return (
-    <header className="bg-slate-950 text-white border-b border-slate-800 shrink-0 z-30 select-none">
+    <header className="bg-white/95 backdrop-blur-sm text-slate-900 border-b border-slate-200/80 shrink-0 z-30 select-none">
       {/* Primary Top Bar */}
-      <div className="h-14 sm:h-15 px-4 sm:px-6 flex items-center justify-between gap-3">
-        {/* Left: Branding & Audit Context */}
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="bg-blue-600 p-2 rounded-xl flex items-center justify-center text-white shrink-0 shadow-md shadow-blue-900/40">
-            <ShieldCheck className="w-5 h-5" />
+      <div className="h-13 px-4 sm:px-5 flex items-center justify-between gap-3">
+        {/* Left: Minimal Branding & Audit Switcher */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center text-white shrink-0">
+            <ShieldCheck className="w-4 h-4" />
           </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                AUDIT SOL · {activeAuditKey === 'pcgc' ? 'F21 PCGC' : 'ISO 9001:2015'}
-              </span>
-              {auditClosed && (
-                <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-                  CERRADA
-                </span>
-              )}
-            </div>
-            <p className="text-sm font-bold text-white truncate">
-              {auditTitle} <span className="font-semibold text-slate-400">· {auditRunLabel}</span>
-            </p>
-          </div>
+          <span className="text-sm font-bold tracking-tight text-slate-900 hidden sm:inline">
+            Audit SOL
+          </span>
+          <span className="text-slate-300 hidden sm:inline">/</span>
+          <button
+            type="button"
+            onClick={onChangeAudit}
+            title="Cambiar sede, año o tipo de auditoría"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors cursor-pointer min-w-0"
+          >
+            <span className="truncate">
+              {auditTitle} · <span className="text-slate-500 font-medium">{auditRunLabel}</span>
+            </span>
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          </button>
+          {auditClosed && (
+            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 shrink-0">
+              Cerrada
+            </span>
+          )}
         </div>
 
-        {/* Center: Main Navigation Tabs for ISO 9001 (Desktop) */}
+        {/* Center: Clean Segmented Navigation (Desktop) */}
         {isIso && (
-          <nav className="hidden md:flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
-
+          <nav className="hidden md:flex items-center gap-0.5 bg-slate-100/90 p-0.5 rounded-xl border border-slate-200/70">
             <button
               type="button"
               onClick={() => onSelectTab('checklist')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'checklist'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <CheckSquare className="w-3.5 h-3.5" />
@@ -100,10 +116,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => onSelectTab('audit')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'audit'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <ClipboardCheck className="w-3.5 h-3.5" />
@@ -113,16 +129,16 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => onSelectTab('tasks')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 activeTab === 'tasks'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <ListTodo className="w-3.5 h-3.5" />
               <span>Pendientes</span>
               {pendingTasksCount > 0 && (
-                <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-amber-500 text-slate-950">
+                <span className="ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                   {pendingTasksCount}
                 </span>
               )}
@@ -130,117 +146,128 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         )}
 
-        {/* Right Actions & Sync State */}
-        <div className="flex items-center gap-2">
-          {/* Sync indicator & manual refresh */}
+        {/* Right: Sync Status + Dossier + Overflow Menu */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {/* Minimal Sync Pill */}
           <button
             type="button"
             onClick={onManualSync}
             disabled={saveState === 'syncing' || saveState === 'saving'}
-            title="Sincronizar con Google Sheets (Nube)"
-            className="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-800 transition-colors cursor-pointer"
+            title="Sincronizar con Google Sheets"
+            className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             {saveState === 'syncing' ? (
-              <span className="flex items-center gap-1 text-cyan-400 animate-pulse">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                <span>Sincronizando...</span>
-              </span>
+              <>
+                <RefreshCw className="w-3.5 h-3.5 text-blue-600 animate-spin" />
+                <span className="hidden sm:inline text-blue-600">Sincronizando</span>
+              </>
             ) : saveState === 'saving' ? (
-              <span className="flex items-center gap-1 text-blue-400 animate-pulse">
-                <Cloud className="w-3.5 h-3.5" />
-                <span>Guardando...</span>
-              </span>
+              <>
+                <Cloud className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
+                <span className="hidden sm:inline text-blue-600">Guardando</span>
+              </>
             ) : saveState === 'error' ? (
-              <span className="flex items-center gap-1 text-rose-400 font-bold">
-                <Cloud className="w-3.5 h-3.5" />
-                <span>Error (Reintentar)</span>
-              </span>
+              <>
+                <span className="w-2 h-2 rounded-full bg-rose-500" />
+                <span className="hidden sm:inline text-rose-600 font-semibold">Reintentar</span>
+              </>
             ) : (
-              <span className="flex items-center gap-1 text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Al día</span>
-              </span>
+              <>
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="hidden sm:inline text-slate-500">Al día</span>
+              </>
             )}
           </button>
 
-          {/* Dossier Report Button */}
+          {/* Dossier Primary Action */}
           <button
             type="button"
             onClick={onOpenReportModal}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-colors cursor-pointer"
             title="Generar informe / Dossier oficial de auditoría"
           >
             <FileText className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Dossier</span>
           </button>
 
-          {/* Export button */}
-          <div className="relative group">
+          {/* Overflow Actions Menu */}
+          <div className="relative" ref={menuRef}>
             <button
               type="button"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 transition-colors cursor-pointer"
-              title="Exportar datos"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Más acciones"
+              aria-expanded={menuOpen}
+              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+              title="Más acciones"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">Exportar</span>
+              <MoreHorizontal className="w-4 h-4" />
             </button>
-            <div className="absolute right-0 top-full mt-1 hidden group-hover:block bg-slate-900 border border-slate-700 rounded-xl shadow-xl py-1 w-36 z-50 animate-in fade-in duration-100">
-              <button
-                type="button"
-                onClick={onExportCSV}
-                className="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
-              >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Exportar CSV</span>
-              </button>
-              <button
-                type="button"
-                onClick={onExportJSON}
-                className="w-full text-left px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-800 flex items-center gap-2 cursor-pointer"
-              >
-                <FileCode className="w-3.5 h-3.5 text-blue-400" />
-                <span>Exportar JSON</span>
-              </button>
-            </div>
+
+            {menuOpen && (
+              <div className="absolute right-0 top-full mt-1.5 w-48 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onExportCSV();
+                  }}
+                  className="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Exportar CSV</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onExportJSON();
+                  }}
+                  className="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                >
+                  <FileCode className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Exportar JSON</span>
+                </button>
+                <div className="my-1 border-t border-slate-100" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onToggleAuditClosed();
+                  }}
+                  className="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                >
+                  {auditClosed ? (
+                    <LockKeyholeOpen className="w-3.5 h-3.5 text-amber-600" />
+                  ) : (
+                    <LockKeyhole className="w-3.5 h-3.5 text-slate-500" />
+                  )}
+                  <span>{auditClosed ? 'Reabrir auditoría' : 'Cerrar auditoría'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onChangeAudit();
+                  }}
+                  className="w-full text-left px-3 py-2 text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"
+                >
+                  <ArrowLeftRight className="w-3.5 h-3.5 text-slate-500" />
+                  <span>Cambiar auditoría</span>
+                </button>
+              </div>
+            )}
           </div>
-
-          {/* Lock Audit button */}
-          <button
-            type="button"
-            onClick={onToggleAuditClosed}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer ${
-              auditClosed
-                ? 'border-amber-400/40 bg-amber-400/15 text-amber-200 hover:bg-amber-400/25'
-                : 'border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white'
-            }`}
-            title={auditClosed ? 'Reabrir auditoría para edición' : 'Cerrar auditoría'}
-          >
-            {auditClosed ? <LockKeyholeOpen className="w-3.5 h-3.5 text-amber-400" /> : <LockKeyhole className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{auditClosed ? 'Reabrir' : 'Cerrar'}</span>
-          </button>
-
-          {/* Change Audit */}
-          <button
-            type="button"
-            onClick={onChangeAudit}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white text-xs font-bold transition-colors cursor-pointer"
-            title="Cambiar sede, año o tipo de auditoría"
-          >
-            <ArrowLeftRight className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Cambiar</span>
-          </button>
         </div>
       </div>
 
       {/* Mobile Tab Navigation Bar */}
       {isIso && (
-        <div className="md:hidden flex items-center justify-around border-t border-slate-800/80 bg-slate-950 px-2 py-1.5 text-xs">
-
+        <div className="md:hidden flex items-center justify-around border-t border-slate-200/80 bg-slate-50/70 px-2 py-1 text-xs">
           <button
             type="button"
             onClick={() => onSelectTab('checklist')}
-            className={`flex items-center gap-1 py-1 px-2 rounded font-bold ${
-              activeTab === 'checklist' ? 'text-blue-400 bg-slate-900' : 'text-slate-400'
+            className={`flex items-center gap-1 py-1 px-2.5 rounded-lg font-semibold ${
+              activeTab === 'checklist' ? 'text-slate-900 bg-white shadow-xs' : 'text-slate-500'
             }`}
           >
             <CheckSquare className="w-3.5 h-3.5" />
@@ -250,8 +277,8 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('audit')}
-            className={`flex items-center gap-1 py-1 px-2 rounded font-bold ${
-              activeTab === 'audit' ? 'text-blue-400 bg-slate-900' : 'text-slate-400'
+            className={`flex items-center gap-1 py-1 px-2.5 rounded-lg font-semibold ${
+              activeTab === 'audit' ? 'text-slate-900 bg-white shadow-xs' : 'text-slate-500'
             }`}
           >
             <ClipboardCheck className="w-3.5 h-3.5" />
@@ -261,14 +288,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => onSelectTab('tasks')}
-            className={`flex items-center gap-1 py-1 px-2 rounded font-bold relative ${
-              activeTab === 'tasks' ? 'text-blue-400 bg-slate-900' : 'text-slate-400'
+            className={`flex items-center gap-1 py-1 px-2.5 rounded-lg font-semibold ${
+              activeTab === 'tasks' ? 'text-slate-900 bg-white shadow-xs' : 'text-slate-500'
             }`}
           >
             <ListTodo className="w-3.5 h-3.5" />
             <span>Tareas</span>
             {pendingTasksCount > 0 && (
-              <span className="ml-0.5 px-1 rounded-full text-[9px] font-extrabold bg-amber-500 text-slate-950">
+              <span className="ml-0.5 px-1 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800">
                 {pendingTasksCount}
               </span>
             )}

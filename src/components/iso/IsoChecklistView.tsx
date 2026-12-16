@@ -98,6 +98,9 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
   readOnly = false,
 }) => {
   const [isSecondaryFilterOpen, setIsSecondaryFilterOpen] = useState(false);
+  const [mandatoryOnly, setMandatoryOnly] = useState(false);
+
+  const mandatoryCount = useMemo(() => items.filter((item) => isMandatoryItem(item)).length, [items]);
 
   // Filtered & Sorted items
   const filteredItems = useMemo(() => {
@@ -158,6 +161,9 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
           return false;
         }
 
+        // Mandatory (MH) filter
+        if (mandatoryOnly && !isMandatoryItem(item)) return false;
+
         // Area filter
         if (selectedArea === 'pv' && !item.pv) return false;
         if (selectedArea === 'v' && !item.v) return false;
@@ -183,6 +189,7 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
     selectedStatus,
     selectedCoverage,
     selectedArea,
+    mandatoryOnly,
     sortBy,
   ]);
 
@@ -194,6 +201,7 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
     selectedStatus !== 'all' || 
     selectedCoverage !== 'all' || 
     selectedArea !== 'all' ||
+    mandatoryOnly ||
     sortBy !== 'row';
 
   return (
@@ -252,6 +260,24 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
               <option value="pendiente">Pendiente</option>
             </select>
 
+            {/* Mandatory (MH) quick filter */}
+            <button
+              type="button"
+              aria-pressed={mandatoryOnly}
+              onClick={() => setMandatoryOnly((v) => !v)}
+              className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                mandatoryOnly
+                  ? 'border-amber-500 bg-amber-500 text-slate-950 shadow-2xs'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-300'
+              }`}
+              title="Mostrar solo puntos Mandatorios (MH)"
+            >
+              <span>★ Solo MH</span>
+              <span className={`text-[10px] font-bold px-1 rounded ${mandatoryOnly ? 'bg-slate-950/15 text-slate-950' : 'bg-amber-100 text-amber-800'}`}>
+                {mandatoryCount}
+              </span>
+            </button>
+
             {/* View Mode Switcher */}
             <div className="flex items-center border border-slate-300 rounded-xl overflow-hidden p-0.5 bg-slate-100/70">
               <button
@@ -298,7 +324,10 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
             {hasActiveFilters && (
               <button
                 type="button"
-                onClick={onResetFilters}
+                onClick={() => {
+                  setMandatoryOnly(false);
+                  onResetFilters();
+                }}
                 className="p-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold cursor-pointer flex items-center gap-1 transition-colors"
                 title="Restablecer todos los filtros"
               >
@@ -398,8 +427,8 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                   <thead className="sticky top-0 z-20 bg-slate-100 shadow-sm text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                     <tr>
                       <th className="py-3 px-3 w-16">Código</th>
-                      <th className="py-3 px-3.5 min-w-[380px]">Requisito</th>
-                      <th className="py-3 px-3 w-28">Estado</th>
+                      <th className="py-3 px-3.5 min-w-[360px]">Requisito</th>
+                      <th className="py-3 px-3 w-36">Estado</th>
                       <th className="py-3 px-3.5 w-[28%]">Documentos y evidencias</th>
                     </tr>
                   </thead>
@@ -487,13 +516,13 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                           </td>
 
                           {/* Col 3: Status dropdown */}
-                          <td className="py-3 px-3.5 align-top">
+                          <td className="py-3 px-3 align-top">
                             <select
                               value={item.status}
                               onChange={(e) => onUpdateStatus(item.id, e.target.value as ComplianceStatus)}
                               disabled={readOnly}
                               aria-label="Cambiar estado"
-                              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded border cursor-pointer focus:outline-none ${statusCfg.pillClass}`}
+                              className={`w-full max-w-full text-[10px] font-bold uppercase tracking-wider px-2 py-1.5 rounded-lg border cursor-pointer focus:outline-none ${statusCfg.pillClass}`}
                             >
                               <option value="cumplida">✓ Cumple</option>
                               <option value="en_progreso">⏳ En Proceso</option>
