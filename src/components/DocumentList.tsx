@@ -6,6 +6,7 @@ import {
   Globe,
   FolderOpen,
   Presentation,
+  ClipboardList,
   Paperclip,
   ExternalLink,
   Download,
@@ -56,6 +57,9 @@ function getDocumentVisual(ev: EvidenceLink) {
   }
   if (/\.(pptx?|odp)(\?|$)/.test(title) || url.includes('docs.google.com/presentation')) {
     return { Icon: Presentation, label: 'Presentación', badgeClass: 'bg-amber-50 text-amber-600 border-amber-200' };
+  }
+  if (url.includes('docs.google.com/forms') || url.includes('forms.gle')) {
+    return { Icon: ClipboardList, label: 'Formulario', badgeClass: 'bg-indigo-50 text-indigo-600 border-indigo-200' };
   }
   if (url.includes('drive.google.com/drive/folders') || ev.type === 'drive') {
     return { Icon: FolderOpen, label: 'Google Drive', badgeClass: 'bg-sky-50 text-sky-600 border-sky-200' };

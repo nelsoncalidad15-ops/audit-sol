@@ -74,7 +74,26 @@ export const getStoredAuditItems = (auditKey: AuditKey = 'iso9001', scope?: stri
     if (data) {
       const parsed = JSON.parse(data);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        const sanitized = sanitizeEvidences(parsed);
+        const templateById = new Map(
+          getAuditDefinition(auditKey).items.map((tpl) => [tpl.id, tpl])
+        );
+        const refreshed = parsed.map((stored: AuditItem) => {
+          const tpl = templateById.get(stored.id);
+          if (!tpl) return stored;
+          return {
+            ...stored,
+            code: tpl.code,
+            chapter: tpl.chapter,
+            section: tpl.section,
+            question: tpl.question,
+            requirement: tpl.requirement,
+            description: tpl.description,
+            howToAudit: tpl.howToAudit,
+            pv: tpl.pv,
+            v: tpl.v,
+          };
+        });
+        const sanitized = sanitizeEvidences(refreshed);
         return auditKey === 'iso9001' ? sanitized.map(enrichAuditItem) : sanitized;
       }
     }
