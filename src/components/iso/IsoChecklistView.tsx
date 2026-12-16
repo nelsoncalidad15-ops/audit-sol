@@ -1,6 +1,5 @@
 import { BrandAuditHistory } from './BrandAuditContext';
 import { getJujuyAuditReference, JUJUY_AUDIT_DATE } from '../../data/jujuyAuditReference';
-import { getJujuySelfAudit2026Reference, JUJUY_SELFAUDIT_2026_DATE } from '../../data/jujuySelfAudit2026Reference';
 import { getJujuyAudit2026Reference, JUJUY_AUDIT_2026_DATE } from '../../data/jujuyAudit2026Reference';
 import { RequirementDetails } from './RequirementDetails';
 import React, { useState, useMemo } from 'react';
@@ -474,7 +473,6 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                             <BrandAuditHistory
                               entries={[
                                 { id: 'jujuy-2026', label: 'Auditoría Jujuy (Ref)', date: JUJUY_AUDIT_2026_DATE, reference: getJujuyAudit2026Reference(item) },
-                                { id: 'jujuy-self-2026', label: 'Autoevaluación Jujuy (Ref)', date: JUJUY_SELFAUDIT_2026_DATE, reference: getJujuySelfAudit2026Reference(item) },
                                 { id: 'salta-2026', label: 'Auditoría Salta (Ref)', date: '14/08/2026', reference: brandRef },
                                 { id: 'jujuy-2025', label: 'Auditoría Jujuy (Ref)', date: JUJUY_AUDIT_DATE, reference: getJujuyAuditReference(item) },
                               ]}
@@ -557,7 +555,6 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                   <BrandAuditHistory
                     entries={[
                       { id: 'jujuy-2026', label: 'Auditoría Jujuy (Ref)', date: JUJUY_AUDIT_2026_DATE, reference: getJujuyAudit2026Reference(item) },
-                      { id: 'jujuy-self-2026', label: 'Autoevaluación Jujuy (Ref)', date: JUJUY_SELFAUDIT_2026_DATE, reference: getJujuySelfAudit2026Reference(item) },
                       { id: 'salta-2026', label: 'Auditoría Salta (Ref)', date: '14/08/2026', reference: brandRef },
                       { id: 'jujuy-2025', label: 'Auditoría Jujuy (Ref)', date: JUJUY_AUDIT_DATE, reference: getJujuyAuditReference(item) },
                     ]}
