@@ -426,10 +426,10 @@ export const IsoChecklistView: React.FC<IsoChecklistViewProps> = ({
                 <table className="w-full table-fixed min-w-[850px] text-left border-collapse">
                   <thead className="sticky top-0 z-20 bg-slate-100 shadow-sm text-[11px] font-bold text-slate-600 uppercase tracking-wider">
                     <tr>
-                      <th className="py-3 px-3 w-16">Código</th>
-                      <th className="py-3 px-3.5 min-w-[360px]">Requisito</th>
-                      <th className="py-3 px-3 w-36">Estado</th>
-                      <th className="py-3 px-3.5 w-[28%]">Documentos y evidencias</th>
+                      <th className="py-2.5 px-3 w-16">Código</th>
+                      <th className="py-2.5 px-3.5 min-w-[400px]">Requisito</th>
+                      <th className="py-2.5 px-3 w-36">Estado</th>
+                      <th className="py-2.5 px-3.5 w-[27%]">Documentos y evidencias</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-xs">

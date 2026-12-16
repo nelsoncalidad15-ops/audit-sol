@@ -37,14 +37,14 @@ function FormattedRequirementText({ text }: { text: string }) {
         bullets.push(lines[i].trim().slice(2).trim());
         i++;
       }
-      const compactGrid = bullets.length >= 4 && bullets.every((b) => b.length <= 65);
+      const compactGrid = bullets.length >= 4 && bullets.every((b) => b.length <= 85);
       blocks.push(
         <ul
           key={`list-${startIdx}`}
           className={
             compactGrid
-              ? 'grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 pl-1'
-              : 'space-y-0.5 pl-1'
+              ? 'grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1 pl-1'
+              : 'space-y-1 pl-1'
           }
         >
           {bullets.map((b, idx) => (
@@ -111,7 +111,7 @@ export function RequirementDetails({ item }: { item: AuditItem }) {
         {companionSections.length > 0 && (
           <div
             className={`pt-2 border-t border-slate-200/80 grid grid-cols-1 ${
-              companionSections.length > 1 ? 'xl:grid-cols-2' : ''
+              companionSections.length > 1 ? 'md:grid-cols-2' : ''
             } gap-2.5`}
           >
             {companionSections.map(([label, text]) => (
